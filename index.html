@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#231d31">
+<meta name="description" content="톡 누르면 산타 마을이 펼쳐지는 작은 종이 팝업북, 우리집 크리스마스.">
+<title>우리집 크리스마스 · 겨울 팝업북</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="icon" href="./star.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div class="frame" id="frame" data-mood="dusk" data-book="loading">
+  <div aria-hidden="true" class="atmosphere"><i></i><i></i><i></i></div>
+  <div class="trim" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <header class="masthead">
+    <span class="edition"><svg viewBox="0 0 25 25" aria-hidden="true"><path d="M12.5 0c.8 7.7 4.8 11.7 12.5 12.5-7.7.8-11.7 4.8-12.5 12.5C11.7 17.3 7.7 13.3 0 12.5 7.7 11.7 11.7 7.7 12.5 0Z" fill="currentColor"/></svg> THE CHRISTMAS POP-UP</span>
+    <h1>우리집 크리스마스</h1>
+    <p>책상 위에 찾아온 작은 눈 마을</p>
+  </header>
+  <aside class="clock" aria-label="현재 시각과 크리스마스까지 남은 날">
+    <time id="clock">--:--</time>
+    <span id="countdown"></span>
+  </aside>
+  <main class="stage" id="stage" aria-label="3D 크리스마스 팝업북">
+    <canvas id="village" aria-label="눈 내리는 산타 마을. 탭하면 접히거나 펼쳐지고, 드래그하면 다른 각도로 볼 수 있어요."></canvas>
+    <div id="loading" class="loading" role="status">종이 마을을 준비하고 있어요</div>
+    <noscript><p class="loading">이 팝업북을 보려면 브라우저에서 JavaScript를 켜 주세요.</p></noscript>
+  </main>
+  <footer class="footer">
+    <div class="status">
+      <span class="world"><span class="dot" aria-hidden="true"></span><span id="mood-label">노을이 내려앉은 마을</span></span>
+      <span class="track" id="track" hidden></span>
+    </div>
+    <div class="actions">
+      <button id="fold" type="button" aria-label="팝업북 접기" aria-pressed="true" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.6C9.8 4.8 6.8 4.5 3 5v13.4c3.6-.6 6.8-.1 9 1.5 2.2-1.6 5.4-2.1 9-1.5V5c-3.8-.5-6.8-.2-9 1.6Zm0 0v13.3"/></svg><span id="fold-label">접기</span>
+      </button>
+      <button id="music" type="button" aria-label="음악 켜기" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5V6l11-2v11.5M9 9l11-2"/><ellipse cx="6.3" cy="17.8" rx="2.7" ry="2.2"/><ellipse cx="17.3" cy="15.8" rx="2.7" ry="2.2"/></svg><span id="music-label">음악 켜기</span>
+      </button>
+      <button id="fullscreen" type="button" aria-label="전체화면" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg><span id="fullscreen-label">전체화면</span>
+      </button>
+    </div>
+    <div class="tip" aria-hidden="true"><span>톡 누르면 접혀요</span><span>끌어서 둘러봐요</span></div>
+  </footer>
+  <div class="toast" id="toast" role="status" hidden></div>
+</div>
+<script defer src="./popup.bundle.js"></script>
+</body>
+</html>
